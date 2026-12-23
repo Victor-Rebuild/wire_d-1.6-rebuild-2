@@ -3,7 +3,7 @@
 all: wired
 
 go_deps:
-	echo `${HOME}/.anki/go/dist/1.24.4/go/bin/go version` && ${HOME}/.anki/go/dist/1.24.4/go/bin/go mod download
+	echo `${HOME}/.anki/go/dist/1.26.5/go/bin/go version` && ${HOME}/.anki/go/dist/1.26.5/go/bin/go mod download
 
 libvector-gobot:
 	cd vector-gobot && make GCC=${HOME}/.anki/vicos-sdk/dist/6.0.0-r08/prebuilt/bin/arm-oe-linux-gnueabi-clang GPP=${HOME}/.anki/vicos-sdk/dist/6.0.0-r08/prebuilt/bin/arm-oe-linux-gnueabi-clang++
@@ -11,7 +11,7 @@ libvector-gobot:
 
 wired: go_deps
 	CGO_ENABLED=0 GOARM=7 GOARCH=arm \
-	 ${HOME}/.anki/go/dist/1.24.4/go/bin/go build -tags vicos -ldflags '-w -s' -o build/wired main.go
+	 ${HOME}/.anki/go/dist/1.26.5/go/bin/go build -tags vicos -ldflags '-w -s' -o build/wired main.go
 	 ${HOME}/.anki/upx/dist/5.2.0/upx --best --lzma build/wired
 
 
